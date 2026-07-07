@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row">
+
+        <div class="col-md-12">
+
+            <div class="card shadow p-5">
+
+                <h2>
+
+                    Welcome,
+
+                    {{ username }}
+
+                </h2>
+
+                <hr>
+
+                <p>
+
+                    Smart Expense Tracker Dashboard
+
+                </p>
+
+                <div class="row mt-4">
+
+                    <div class="col-md-3">
+
+                        <div class="card bg-primary text-white p-4">
+
+                            <h5>Total Expense</h5>
+
+                            <h3>₹0</h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <div class="card bg-success text-white p-4">
+
+                            <h5>Savings</h5>
+
+                            <h3>₹0</h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <div class="card bg-warning p-4">
+
+                            <h5>Budget Left</h5>
+
+                            <h3>₹0</h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <div class="card bg-danger text-white p-4">
+
+                            <h5>Prediction</h5>
+
+                            <h3>₹0</h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

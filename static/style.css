@@ -1,0 +1,134 @@
+   /* Smart Expense Tracker */
+   /* Main Stylesheet */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family: "Segoe UI", sans-serif;
+
+    min-height:100vh;
+
+    background:linear-gradient(135deg,#edf4ff,#d7e8ff);
+
+    color:#222;
+}
+
+/* Navbar */
+
+.navbar{
+
+    background:#0f172a !important;
+
+    padding:15px 0;
+}
+
+.navbar-brand{
+
+    font-size:24px;
+
+    font-weight:700;
+}
+
+/* Login Page */
+
+.login-page{
+
+    min-height:85vh;
+
+}
+
+/* Glass Card */
+
+.login-card{
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+
+    transition:.3s;
+}
+
+.login-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/* Heading */
+
+.login-card h2{
+
+    font-weight:700;
+
+    color:#2563eb;
+}
+
+/* Input */
+
+.form-control{
+
+    height:52px;
+
+    border-radius:12px;
+
+    border:1px solid #d1d5db;
+
+    box-shadow:none;
+}
+
+.form-control:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+/* Button */
+
+.login-btn{
+
+    height:52px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    background:#2563eb;
+
+    transition:.3s;
+
+}
+
+.login-btn:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+}
+
+/* Link */
+
+a{
+
+    text-decoration:none;
+}
+
+a:hover{
+
+    text-decoration:underline;
+}
