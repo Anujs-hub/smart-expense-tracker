@@ -67,6 +67,28 @@ def create_tables():
 
         )
     """)
+    # ---------------- BUDGET TABLE ---------------- #
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS budgets(
+
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            user_id INTEGER,
+
+            month INTEGER,
+
+            year INTEGER,
+
+            budget REAL,
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            FOREIGN KEY(user_id)
+            REFERENCES users(id)
+
+        )
+    """)    
 
     conn.commit()
     conn.close()

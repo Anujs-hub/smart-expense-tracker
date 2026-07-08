@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Expense
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+           <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-warning text-dark p-4">
+
+                    <h3 class="mb-0">
+                        <i class="bi bi-pencil-square"></i>
+                        Edit Expense
+                    </h3>
+
+                </div>
+
+                <div class="card-body p-5">
+
+                    <form method="POST">
+                        <div class="alert alert-warning border-0">
+
+                            <strong>✏ Tip:</strong>
+
+                            Update the expense details carefully before saving.
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    📅 Expense Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    name="expense_date"
+                                    value="{{ expense.expense_date }}"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                               <label class="form-label fw-semibold">
+                                    📂 Category
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    name="category"
+                                    value="{{ expense.category }}"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                               <label class="form-label fw-semibold">
+                                    💰 Amount
+                                </label>
+
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    name="amount"
+                                    value="{{ expense.amount }}"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    💳 Payment Mode
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control form-control-lg"
+                                    name="payment_mode"
+                                    value="{{ expense.payment_mode }}"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                           <label class="form-label fw-semibold">
+                                📝 Description
+                            </label>
+
+                            <textarea
+                                class="form-control form-control-lg"
+                                min="1"
+                                step="0.01"
+                                rows="4"
+                                name="description">{{ expense.description }}
+                            </textarea>
+
+                        </div>
+
+                        <button class="btn btn-warning btn-lg px-4">
+
+                            Save Changes
+
+                        </button>
+
+                        <a href="/expenses" class="btn btn-outline-secondary btn-lg px-4">
+
+                            Cancel
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,259 @@
+{% if predictions %}
+
+<div class="card shadow border-0 rounded-4 mt-4">
+
+    <div class="card-body">
+
+        <h2 class="fw-bold mb-4">
+            📈 Expense Prediction Report
+        </h2>
+
+        <div class="row mb-4">
+
+            <div class="col-md-4">
+
+                <div class="card border-success">
+
+                    <div class="card-body text-center">
+
+                        <h6>Next Month</h6>
+
+                        <h3 class="text-success">
+
+                            ₹ {{ predictions[0].amount }}
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card border-primary">
+
+                    <div class="card-body text-center">
+
+                        <h6>Total Predicted</h6>
+
+                        <h3 class="text-primary">
+
+                            ₹ {{ predictions | sum(attribute='amount') }}
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card border-warning">
+
+                    <div class="card-body text-center">
+
+                        <h6>Prediction Months</h6>
+
+                        <h3 class="text-warning">
+
+                            {{ predictions|length }}
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+       <div class="table-responsive">
+
+        <table class="table table-hover table-striped align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Month</th>
+
+                    <th>Predicted Expense</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in predictions %}
+
+                <tr>
+
+                    <td>
+
+                        Month {{ item.month }}
+
+                    </td>
+
+                    <td class="fw-bold text-danger">
+
+                        ₹ {{ item.amount }}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+        </div>
+
+    </div>
+
+</div>
+<div class="card shadow border-0 rounded-4 mt-4">
+
+    <div class="card-body">
+
+        <h3 class="fw-bold mb-4">
+
+            📈 Prediction Trend
+
+        </h3>
+
+        <canvas id="predictionChart" height="120"></canvas>
+
+    </div>
+
+</div>
+
+{% else %}
+<div class="alert alert-warning shadow-sm mt-4">
+
+    <h4>
+        ⚠ Prediction Not Available
+    </h4>
+
+    <p>
+
+        Your expense history is not sufficient.
+
+    </p>
+
+    <p>
+
+        Please add expenses for at least <strong>2 different months</strong>.
+
+    </p>
+
+    <a href="/add-expense" class="btn btn-primary">
+
+        ➕ Add Expense
+
+    </a>
+
+</div>
+<div class="card shadow border-0 rounded-4 mt-4">
+
+    <div class="card-body">
+
+        <h3 class="fw-bold mb-4">
+            💡 Prediction Insights
+        </h3>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <div class="alert alert-primary">
+
+                    <h5>📈 Forecast</h5>
+
+                    Based on your previous spending, your future expenses are expected to follow the above trend.
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <div class="alert alert-success">
+
+                    <h5>💰 Saving Tip</h5>
+
+                    Try to reduce spending in your highest expense category to improve monthly savings.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+<script>
+
+const predictionLabels = {{ predictions | map(attribute='month') | list | tojson }};
+const predictionValues = {{ predictions | map(attribute='amount') | list | tojson }};
+
+if (predictionValues.length > 0) {
+
+    new Chart(document.getElementById("predictionChart"), {
+
+        type: "line",
+
+        data: {
+
+            labels: predictionLabels,
+
+            datasets: [{
+
+                label: "Predicted Expense",
+
+                data: predictionValues,
+
+                borderColor: "#2563eb",
+
+                backgroundColor: "rgba(37,99,235,0.15)",
+
+                fill: true,
+
+                tension: 0.4
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+</script>

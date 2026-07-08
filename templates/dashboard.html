@@ -6,75 +6,749 @@ Dashboard
 
 {% block content %}
 
-<div class="container">
+<div class="container-fluid">
 
     <div class="row">
 
-        <div class="col-md-12">
+        <!-- Sidebar -->
 
-            <div class="card shadow p-5">
+        <div class="col-lg-3 mb-4">
 
-                <h2>
+            <div class="card shadow border-0 rounded-4">
 
-                    Welcome,
+                <div class="card-body">
 
-                    {{ username }}
+                    <h2 class="text-primary fw-bold text-center">
 
-                </h2>
+                        💰 Smart Expense Tracker
 
-                <hr>
+                    </h2>
 
-                <p>
+                    <hr>
 
-                    Smart Expense Tracker Dashboard
+                    <div class="list-group">
 
-                </p>
+                        <a href="/dashboard"
+                           class="list-group-item list-group-item-action active">
 
-                <div class="row mt-4">
+                            🏠 Dashboard
 
-                    <div class="col-md-3">
+                        </a>
 
-                        <div class="card bg-primary text-white p-4">
+                        <a href="/add-expense"
+                           class="list-group-item list-group-item-action">
 
-                            <h5>Total Expense</h5>
+                            ➕ Add Expense
 
-                            <h3>₹0</h3>
+                        </a>
+
+                        <a href="/expenses"
+                           class="list-group-item list-group-item-action">
+
+                            📋 Expense History
+
+                        </a>
+                        <a href="/set-budget"
+                        class="list-group-item list-group-item-action">
+                        💰 Set Monthly Budget
+                        </a>
+
+                        <a href="/predict"
+                           class="list-group-item list-group-item-action">
+
+                            📈 Spending Prediction
+
+                        </a>
+
+                        <a href="/logout"
+                           class="list-group-item list-group-item-action text-danger">
+
+                            🚪 Logout
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Main Dashboard -->
+
+        <div class="col-lg-9">
+
+            <h1 class="fw-bold">
+
+                Welcome, {{ username }} 👋
+
+            </h1>
+
+            <p class="text-muted">
+
+                Track your expenses and analyze your spending habits.
+
+            </p>
+
+            <!-- Cards -->
+
+            <div class="row mt-4">
+
+                <div class="col-md-6 col-xl-3 mb-4">
+
+                    <div class="card shadow border-0 rounded-4">
+
+                        <div class="card-body">
+
+                            <h4>Total Expense</h4>
+
+                            <h1 class="text-danger">
+
+                                ₹ {{ total_expense }}
+
+                            </h1>
 
                         </div>
 
                     </div>
 
-                    <div class="col-md-3">
+                </div>
 
-                        <div class="card bg-success text-white p-4">
+                <div class="col-md-6 col-xl-3 mb-4">
 
-                            <h5>Savings</h5>
+                    <div class="card shadow border-0 rounded-4">
 
-                            <h3>₹0</h3>
+                        <div class="card-body">
 
-                        </div>
+                            <h4>Transactions</h4>
 
-                    </div>
+                            <h1 class="text-primary">
 
-                    <div class="col-md-3">
+                                {{ total_transactions }}
 
-                        <div class="card bg-warning p-4">
-
-                            <h5>Budget Left</h5>
-
-                            <h3>₹0</h3>
+                            </h1>
 
                         </div>
 
                     </div>
 
-                    <div class="col-md-3">
+                </div>
 
-                        <div class="card bg-danger text-white p-4">
+                <div class="col-md-6 col-xl-3 mb-4">
 
-                            <h5>Prediction</h5>
+                    <div class="card shadow border-0 rounded-4">
 
-                            <h3>₹0</h3>
+                        <div class="card-body">
+
+                            <h4>Average Expense</h4>
+
+                            <h1 class="text-success">
+
+                                ₹ {{ average_expense }}
+
+                            </h1>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-xl-3 mb-4">
+
+                    <div class="card shadow border-0 rounded-4">
+
+                        <div class="card-body">
+
+                            <h4>Highest Expense</h4>
+
+                            <h1 class="text-warning">
+
+                                ₹ {{ highest_expense }}
+
+                            </h1>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- Monthly Budget Card -->
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+    <div class="card-body">
+
+        <h3 class="fw-bold">
+            💰 Monthly Budget
+        </h3>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <h5>Budget</h5>
+
+                <h3 class="text-primary">
+                    ₹ {{ monthly_budget }}
+                </h3>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h5>Spent</h5>
+
+                <h3 class="text-danger">
+                    ₹ {{ total_expense }}
+                </h3>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h5>Remaining</h5>
+
+                <h3 class="text-success">
+                    ₹ {{ remaining_budget }}
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="progress mt-4" style="height:30px;">
+
+            <div
+                class="progress-bar bg-{{ progress_color }}"
+                role="progressbar"
+                style="width: {{ budget_percentage }}%;">
+
+                {{ budget_percentage|round(1) }}%
+
+            </div>
+
+        </div>
+        {% if remaining_budget < 0 %}
+
+<div class="alert alert-danger mt-3">
+
+    <strong>⚠ Budget Exceeded!</strong>
+
+    <br>
+
+    You exceeded your monthly budget by
+
+    <strong>
+
+        ₹ {{ (-remaining_budget)|round(2) }}
+
+    </strong>
+
+</div>
+
+{% endif %}
+
+    </div>
+
+</div>
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body text-center">
+                <h6>Today's Expense</h6>
+                <h3 class="text-danger">
+                    ₹ {{ today_expense }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body text-center">
+                <h6>This Month</h6>
+                <h3 class="text-primary">
+                    ₹ {{ this_month_expense }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body text-center">
+                <h6>Top Category</h6>
+                <h3 class="text-success">
+                    {{ top_category }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body text-center">
+                <h6>Top Payment</h6>
+                <h3 class="text-warning">
+                    {{ top_payment }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="row mb-4">
+
+    <!-- This Week -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-body text-center">
+
+                <h6>This Week</h6>
+
+                <h3 class="text-info">
+
+                    ₹ {{ weekly_expense }}
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Last Month -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-body text-center">
+
+                <h6>Last Month</h6>
+
+                <h3 class="text-secondary">
+
+                    ₹ {{ last_month_expense }}
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Savings -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-body text-center">
+
+                <h6>Monthly Savings</h6>
+
+                <h3 class="text-success">
+
+                    ₹ {{ monthly_savings }}
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="row mb-4">
+
+    <!-- Highest Spending Day -->
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-body text-center">
+
+                <h6>📅 Highest Spending Day</h6>
+
+                <h5 class="text-danger">
+
+                    {{ highest_spending_day }}
+
+                </h5>
+
+                <strong>
+
+                    ₹ {{ highest_day_amount }}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Largest Transaction -->
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-body text-center">
+
+                <h6>💸 Largest Transaction</h6>
+
+                <h5 class="text-warning">
+
+                    ₹ {{ largest_transaction_amount }}
+
+                </h5>
+
+                <small>
+
+                    {{ largest_transaction_category }}
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Average Daily Expense -->
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-body text-center">
+
+                <h6>📊 Avg Daily Expense</h6>
+
+                <h4 class="text-primary">
+
+                    ₹ {{ average_daily_expense }}
+
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Monthly Growth -->
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-body text-center">
+
+                <h6>📈 Monthly Growth</h6>
+
+                <h4 class="{% if monthly_growth >= 0 %}text-success{% else %}text-danger{% endif %}">
+
+                    {{ monthly_growth }}%
+
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="card shadow border-0 rounded-4 mt-4">
+
+    <div class="card-body">
+
+        <h3 class="fw-bold mb-3">
+            📊 Top 5 Expense Categories
+        </h3>
+
+        <table class="table table-striped">
+
+            <thead>
+
+                <tr>
+
+                    <th>Category</th>
+
+                    <th>Total Expense</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in top_categories %}
+
+                <tr>
+
+                    <td>{{ item.category }}</td>
+
+                    <td>₹ {{ item.total }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<div class="card shadow border-0 rounded-4 mt-4">
+
+    <div class="card-body">
+
+        <h3 class="fw-bold mb-4">
+
+            💳 Payment Mode Distribution
+
+        </h3>
+
+        <canvas id="paymentChart" height="120"></canvas>
+
+    </div>
+
+</div>
+<div class="card shadow border-0 rounded-4 mt-4 mb-4">
+
+    <div class="card-body">
+
+        <h3 class="fw-bold mb-4">
+            🧠 Business Insights
+        </h3>
+
+        <div class="row">
+
+            <div class="col-md-3 mb-3">
+
+                <div class="border rounded-3 p-3 text-center">
+
+                    <h6>Budget Used</h6>
+
+                    <h4 class="text-primary">
+                        {{ budget_utilization }}%
+                    </h4>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <div class="border rounded-3 p-3 text-center">
+
+                    <h6>Most Used Payment</h6>
+
+                    <h5 class="text-success">
+                        {{ most_used_payment }}
+                    </h5>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <div class="border rounded-3 p-3 text-center">
+
+                    <h6>Highest Category</h6>
+
+                    <h5 class="text-danger">
+                        {{ highest_spending_category }}
+                    </h5>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <div class="border rounded-3 p-3 text-center">
+
+                    <h6>Weekday / Weekend</h6>
+
+                    <small>
+
+                        ₹ {{ weekday_expense }}
+
+                        <br>
+
+                        ₹ {{ weekend_expense }}
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h5 class="mb-3">
+            💡 AI Business Insights
+        </h5>
+
+        <ul class="list-group">
+
+            {% for insight in business_insights %}
+
+            <li class="list-group-item">
+
+                {{ insight }}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+                        <!-- Quick Actions -->
+
+            <div class="card shadow border-0 rounded-4 mb-4">
+
+                <div class="card-body">
+
+                    <h3 class="mb-4">
+
+                         Quick Actions
+
+                    </h3>
+
+                    <a href="/add-expense"
+                       class="btn btn-primary me-2 mb-2">
+
+                        ➕ Add Expense
+
+                    </a>
+
+                    <a href="/expenses"
+                       class="btn btn-success me-2 mb-2">
+
+                        📋 Expense History
+
+                    </a>
+
+                    <a href="/predict"
+                       class="btn btn-dark mb-2">
+
+                        📈 Spending Prediction
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Chart + Summary -->
+
+            <div class="row">
+
+                <!-- Expense Chart -->
+
+                <div class="col-lg-7 mb-4">
+
+                    <div class="card shadow border-0 rounded-4">
+
+                        <div class="card-body">
+
+                            <h2 class="fw-bold mb-4">
+
+                                📊 Expense Category Analysis
+
+                            </h2>
+
+                            <canvas id="expenseChart"
+                                    style="max-height:350px;">
+                            </canvas>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Expense Summary -->
+
+                <div class="col-lg-5 mb-4">
+
+                    <div class="card shadow border-0 rounded-4">
+
+                        <div class="card-body">
+
+                            <h2 class="fw-bold">
+
+                                📈 Expense Summary
+
+                            </h2>
+
+                            <hr>
+
+                            <h4>Total Expense</h4>
+
+                            <h2 class="text-danger">
+
+                                ₹ {{ total_expense }}
+
+                            </h2>
+
+                            <br>
+
+                            <h4>Total Transactions</h4>
+
+                            <h2 class="text-primary">
+
+                                {{ total_transactions }}
+
+                            </h2>
+
+                            <br>
+
+                            <h4>Average Expense</h4>
+
+                            <h2 class="text-success">
+
+                                ₹ {{ average_expense }}
+
+                            </h2>
+
+                            <br>
+
+                            <h4>Highest Expense</h4>
+
+                            <h2 class="text-warning">
+
+                                ₹ {{ highest_expense }}
+
+                            </h2>
 
                         </div>
 
@@ -87,7 +761,244 @@ Dashboard
         </div>
 
     </div>
+    <!-- Monthly Expense Bar Chart -->
+
+<div class="row">
+
+    <div class="col-12">
+
+        <div class="card shadow border-0 rounded-4 mb-4">
+
+            <div class="card-body">
+
+                <h2 class="fw-bold mb-4">
+                    📅 Monthly Expense Trend
+                </h2>
+
+                <canvas id="monthlyExpenseChart"
+                        style="max-height:350px;">
+                </canvas>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
+<div class="row">
 
+    <!-- Recent Transactions -->
+
+    <div class="col-lg-8 mb-4">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-body">
+
+                <h3 class="fw-bold mb-4">
+
+                    🕒 Recent Transactions
+
+                </h3>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Payment</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for expense in recent_transactions %}
+
+                            <tr>
+
+                                <td>{{ expense.expense_date }}</td>
+
+                                <td>{{ expense.category }}</td>
+
+                                <td class="text-danger">
+                                    ₹ {{ expense.amount }}
+                                </td>
+
+                                <td>{{ expense.payment_mode }}</td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quick Stats -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 rounded-4 h-100">
+
+            <div class="card-body">
+
+                <h3 class="fw-bold mb-4">
+
+                    📌 Quick Stats
+
+                </h3>
+
+                <p>
+                    <strong>Total Expense:</strong><br>
+                    ₹ {{ total_expense }}
+                </p>
+
+                <p>
+                    <strong>Transactions:</strong><br>
+                    {{ total_transactions }}
+                </p>
+
+                <p>
+                    <strong>Top Category:</strong><br>
+                    {{ highest_spending_category }}
+                </p>
+
+                <p>
+                    <strong>Most Used Payment:</strong><br>
+                    {{ most_used_payment }}
+                </p>
+
+                <p>
+                    <strong>Budget Used:</strong><br>
+                    {{ budget_utilization }}%
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const months = {{ months | tojson }};
+    const monthly_totals = {{ monthly_totals | tojson }};
+
+    const categories = {{ categories | tojson }};
+    const amounts = {{ amounts | tojson }};
+
+    // Expense Pie Chart
+    if (categories.length > 0) {
+
+        new Chart(document.getElementById("expenseChart"), {
+            type: "pie",
+            data: {
+                labels: categories,
+                datasets: [{
+                    data: amounts,
+                    backgroundColor: [
+                        "#2563eb",
+                        "#16a34a",
+                        "#f59e0b",
+                        "#dc2626",
+                        "#7c3aed",
+                        "#0ea5e9",
+                        "#14b8a6",
+                        "#f97316"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+    } else {
+
+        document.getElementById("expenseChart").outerHTML =
+        "<h4 class='text-center text-muted'>No Expense Data</h4>";
+
+    }
+
+    // Monthly Expense Chart
+    if (months.length > 0) {
+
+        new Chart(document.getElementById("monthlyExpenseChart"), {
+            type: "bar",
+            data: {
+                labels: months,
+                datasets: [{
+                    label: "Monthly Expense (₹)",
+                    data: monthly_totals,
+                    backgroundColor: "#2563eb"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+    } else {
+
+        document.getElementById("monthlyExpenseChart").outerHTML =
+        "<h4 class='text-center text-muted'>No Monthly Data</h4>";
+
+    }
+
+    // Payment Chart
+    const paymentModes = {{ payment_modes | tojson }};
+    const paymentCounts = {{ payment_counts | tojson }};
+
+    if (paymentModes.length > 0) {
+
+        new Chart(document.getElementById("paymentChart"), {
+            type: "doughnut",
+            data: {
+                labels: paymentModes,
+                datasets: [{
+                    data: paymentCounts,
+                    backgroundColor: [
+                        "#2563eb",
+                        "#16a34a",
+                        "#f59e0b",
+                        "#dc2626",
+                        "#7c3aed"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+    }
+
+});
+</script>
 {% endblock %}

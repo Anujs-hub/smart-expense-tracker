@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}
+Set Budget
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card shadow p-4">
+
+        <h2 class="mb-4">
+            💰 Set Monthly Budget
+        </h2>
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">Month</label>
+
+                <input
+                    type="number"
+                    name="month"
+                    min="1"
+                    max="12"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Year</label>
+
+                <input
+                    type="number"
+                    name="year"
+                    value="2026"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Monthly Budget (₹)
+                </label>
+
+                <input
+                    type="number"
+                    name="budget"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <button class="btn btn-primary">
+
+                Save Budget
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

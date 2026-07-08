@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Expense
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white p-4">
+
+                    <h3 class="mb-0">
+                        <i class="bi bi-wallet2"></i>
+                        Add New Expense
+                    </h3>
+
+                </div>
+
+                <div class="card-body p-5">
+
+                    <form method="POST">
+                        <div class="alert alert-info border-0">
+
+                        <strong>💡 Tip:</strong>
+
+                         Fill all the details carefully to keep your expense history accurate.
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">
+                                     📅 Expense Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    name="expense_date"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">
+                                 📂 Category
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    name="category"
+                                    required>
+
+                                    <option value="">
+                                        Select Category
+                                    </option>
+
+                                    <option>Food</option>
+
+                                    <option>Travel</option>
+
+                                    <option>Shopping</option>
+
+                                    <option>Bills</option>
+
+                                    <option>Medical</option>
+
+                                    <option>Education</option>
+
+                                    <option>Entertainment</option>
+
+                                    <option>Others</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">
+                                💰 Amount (₹)
+                            </label>
+                            <input
+                                    type="number"
+                                    class="form-control form-control-lg"
+                                    min="1"
+                                    step="0.01"                                    
+
+                                    name="amount"
+
+                                    placeholder="Enter Amount"
+
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">
+                                💳 Payment Mode
+                                </label>
+
+                                <select
+
+                                    class="form-select form-select-lg"
+
+                                    name="payment_mode"
+
+                                    required>
+
+                                    <option>
+
+                                        Cash
+
+                                    </option>
+
+                                    <option>
+
+                                        UPI
+
+                                    </option>
+
+                                    <option>
+
+                                        Credit Card
+
+                                    </option>
+
+                                    <option>
+
+                                        Debit Card
+
+                                    </option>
+
+                                    <option>
+
+                                        Net Banking
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                              📝 Description
+                            </label>
+
+                            <textarea
+
+                                class="form-control form-control-lg"
+
+                                rows="4"
+
+                                name="description"
+
+                                placeholder="Write something about this expense...">
+
+                            </textarea>
+
+                        </div>
+
+                        <div class="d-grid">
+
+                            <button
+
+                               
+                                class="btn btn-success btn-lg shadow-sm">
+
+                                <i class="bi bi-plus-circle"></i>
+
+                                Save Expense
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
